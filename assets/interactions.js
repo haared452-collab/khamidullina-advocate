@@ -60,21 +60,6 @@
             requestAnimationFrame(() => detail?.querySelector('summary')?.focus({ preventScroll: true }));
         });
     });
-    const dialog = document.getElementById('request-dialog');
-    if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function') {
-        document.querySelectorAll('[data-request]').forEach((link) => {
-            link.addEventListener('click', (event) => {
-                if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
-                    return;
-                event.preventDefault();
-                dialog.showModal();
-            });
-        });
-        dialog.addEventListener('click', (event) => {
-            if (event.target === dialog)
-                dialog.close();
-        });
-    }
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const observer = new IntersectionObserver((entries) => {
             for (const { isIntersecting, target } of entries) {
